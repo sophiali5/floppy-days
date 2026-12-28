@@ -1,0 +1,30 @@
+/* cream-soda theme (default) -- values from SPEC section 7 */
+:root {
+  --bg: #fff8e7;
+  --surface: #fffdf6;
+  --ink: #3b3030;
+  --muted: #8c7f7a;
+  --accent-1: #c9b6ec; /* lilac -- title bars */
+  --accent-2: #f7bfd0; /* pink */
+  --accent-3: #fbe3a1; /* butter */
+  --accent-4: #bfe3d0; /* mint */
+  --accent-5: #bfe1ea; /* sky */
+  --border: 2px solid var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --radius: 6px;
+
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+/* mint-os theme -- swaps bg to mint and title bars from lilac to teal */
+[data-theme='mint-os'] {
+  --bg: #cfe8e2;
+  --surface: #f2faf8;
+  --muted: #6b8f89;
+  --accent-1: #a8d8ce; /* mint -- title bars */
+  --accent-2: #f7bfd0; /* pink (kept) */
+  --accent-3: #d4eaa0; /* pistachio */
+  --accent-4: #b8d8f0; /* periwinkle */
+  --accent-5: #f9c8e8; /* blush */
+}
