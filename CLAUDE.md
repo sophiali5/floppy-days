@@ -57,6 +57,7 @@ design/
 - Explain non-obvious code with brief comments (why, not what).
 - Ask before adding a new dependency; say why it is needed.
 - At the end of a task, summarise what changed, which files, and how to test it manually.
+- Read docs/PROGRESS.md at the start of each session and update it (status, decisions, learnings) at the end of each task.
 
 ## Avoid
 - Adding a backend, auth, or analytics (not in MVP scope).

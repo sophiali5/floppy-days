@@ -1,0 +1,40 @@
+# Floppy Days -- Progress Log
+
+## Status
+
+**Completed**
+- M0.1: Vite + React + TypeScript strict scaffold
+- M0.2: Tailwind v4, ESLint, Prettier (LF), Vitest smoke test; design references added in design/ (images gitignored, described in design/INSPO.md)
+
+**In progress**
+- M0.3: CI (GitHub Actions -- lint, typecheck, test on push/PR) -- branch chore/ci
+
+**Up next**
+- M0.4: Vercel deploy
+- Add four wireframe sketches to design/sketches/ before Milestone 1
+
+---
+
+## Decisions
+
+- **Name**: Floppy Days -- each year is a floppy disk, each tracker a file on it
+- **Desktop-first**: retro OS chrome, windowed layout
+- **Local-first MVP**: IndexedDB via Dexie, no accounts or backend
+- **Daily reminders**: live in a "Today" window on the retro desktop
+- **TypeScript pinned to ^5**: typescript-eslint@8 peer dep blocks TS v6+; stay on ^5 until constraint lifts
+- **Inspo images gitignored**: other people's work, used for style direction only
+
+---
+
+## Learnings
+
+- **2026-12-28** -- Peer dependencies can block major version upgrades (typescript-eslint@8 and TS6+). Always check peer dep constraints before upgrading.
+- **2026-12-28** -- LF vs CRLF: .gitattributes enforces line endings on checkout/commit; Prettier enforces them in the editor. Both are needed -- .gitattributes alone won't reformat files already in the repo.
+- **2026-12-28** -- .gitignore only affects untracked files. Files already tracked by Git must be removed from the index with `git rm --cached <path>` before .gitignore takes effect on them.
+
+---
+
+## Open items
+
+- Confirm `git config user.email` matches the sophiali5 GitHub account email (some early commits show sophia5li as a contributor)
+- Complete four wireframe sketches in design/sketches/ before M1
