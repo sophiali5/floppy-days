@@ -10,3 +10,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+*.tsbuildinfo
+.claude/settings.local.json
