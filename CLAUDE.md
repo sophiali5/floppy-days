@@ -33,7 +33,8 @@ src/lib        dates, levels, colour, seeded random
 src/styles     tokens.css, fonts
 docs/          PRD, SPEC, TASKS, PROMPTS
 design/
-  inspo/       reference images (gitignored, other people's work; view only, never copy assets from them)
+  INSPO.md     what to take from each reference image (read this before any UI task)
+  inspo/       reference images: ui/, journal/, later/ (gitignored, other people's work; style direction only)
   sketches/    Sophia's own wireframes (committed)
 ```
 

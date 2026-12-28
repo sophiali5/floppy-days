@@ -10,7 +10,7 @@ Pattern for every task: **plan first, then build, then verify, then explain.** S
 > Task M0.3: add a GitHub Actions workflow that runs lint, typecheck, and tests on pull requests to main. Explain each step of the YAML.
 
 ### Milestone 1
-> Task M1.1 + M1.2. Using the tokens in SPEC section 7, create src/styles/tokens.css with the cream-soda and mint-os themes, load Pixelify Sans and DM Sans, and build a reusable `<Window>` component (title bar with dots, close button, 2px ink border, 4px hard shadow). Add a /dev/ui page showing windows in both themes. Use design/inspo/retro-windows.png for style direction (don't copy it). Plan first.
+> Task M1.1 + M1.2. Using the tokens in SPEC section 7, create src/styles/tokens.css with the cream-soda and mint-os themes, load Pixelify Sans and DM Sans, and build a reusable `<Window>` component (title bar with dots, close button, 2px ink border, 4px hard shadow). Add a /dev/ui page showing windows in both themes. Read design/INSPO.md, then look at design/inspo/ui/01-cream-desktop-folders.png and ui/05-cream-window-kit.png for style direction (don't copy them). Plan first.
 
 > Task M1.5: make the desktop responsive. Under 768px, show icons as a home screen and open each window full screen with a back button. Test at 375px and 1280px and tell me what you checked.
 
@@ -25,7 +25,7 @@ Pattern for every task: **plan first, then build, then verify, then explain.** S
 > The painter feels [laggy / too easy to fill / strokes have gaps] on my phone. Investigate why and propose 2 options before changing anything.
 
 ### Milestone 4
-> Task M4.3–M4.4. Build the tracker year grid (12 columns J–D, 31 rows, invalid dates disabled, legend on the right like the attached bullet journal photo). Clicking a cell opens the Painter for that tracker/date and saves the entry via entryRepo. Grid should update live via useLiveQuery.
+> Task M4.3–M4.4. Build the tracker year grid (12 columns J–D, 31 rows, invalid dates disabled, legend on the right like design/inspo/journal/01-mood-in-pixels-grid.png). Clicking a cell opens the Painter for that tracker/date and saves the entry via entryRepo. Grid should update live via useLiveQuery.
 
 > Task M4.6: custom tracker editor. Validate: name required, at least 2 levels, numeric ranges must not overlap or have gaps, every level has a label. Block deleting a level that has entries unless the user picks a level to reassign them to. Add component tests for validation.
 
