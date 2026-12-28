@@ -20,7 +20,7 @@ npm run preview    # preview build
 npm run lint
 npm run typecheck  # tsc --noEmit
 npm test           # vitest
-npm run test:e2e   # playwright
+# npm run test:e2e  # playwright — added in M7 when Playwright is set up
 ```
 
 ## Folder structure
