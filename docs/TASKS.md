@@ -8,10 +8,10 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 ---
 
 ## Milestone 0: Setup (half a day)
-- [ ] M0.1 `chore: scaffold Vite + React + TS app` – runs locally, default page replaced with "Hello Floppy Days"
-- [ ] M0.2 `chore: add Tailwind, ESLint, Prettier, Vitest` – `npm run lint`, `npm test` pass
-- [ ] M0.3 `chore: add GitHub Actions CI` – lint + typecheck + test on PR
-- [ ] M0.4 `chore: deploy to Vercel` – live URL, SPA rewrite in `vercel.json`, preview deploys on PRs
+- [x] M0.1 `chore: scaffold Vite + React + TS app` – runs locally, default page replaced with "Hello Floppy Days"
+- [x] M0.2 `chore: add Tailwind, ESLint, Prettier, Vitest` – `npm run lint`, `npm test` pass
+- [x] M0.3 `chore: add GitHub Actions CI` – lint + typecheck + test on PR
+- [x] M0.4 `chore: deploy to Vercel` – live URL, SPA rewrite in `vercel.json`, preview deploys on PRs
 
 ## Milestone 1: Design system + retro shell (2-3 days)
 - [ ] M1.1 `feat(theme): tokens.css with cream-soda and mint-os themes + fonts`
