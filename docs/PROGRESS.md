@@ -6,8 +6,8 @@
 - M0.1: Vite + React + TypeScript strict scaffold
 - M0.2: Tailwind v4, ESLint, Prettier (LF), Vitest smoke test; design references added in design/ (images gitignored, described in design/INSPO.md)
 
-**In progress**
-- M0.3: CI (GitHub Actions -- lint, typecheck, test on push/PR) -- branch chore/ci
+**Completed**
+- M0.3: CI (GitHub Actions -- lint, typecheck, test on push/PR)
 
 **Up next**
 - M0.4: Vercel deploy
@@ -31,6 +31,7 @@
 - **2026-12-28** -- Peer dependencies can block major version upgrades (typescript-eslint@8 and TS6+). Always check peer dep constraints before upgrading.
 - **2026-12-28** -- LF vs CRLF: .gitattributes enforces line endings on checkout/commit; Prettier enforces them in the editor. Both are needed -- .gitattributes alone won't reformat files already in the repo.
 - **2026-12-28** -- .gitignore only affects untracked files. Files already tracked by Git must be removed from the index with `git rm --cached <path>` before .gitignore takes effect on them.
+- **2026-12-28** -- Node version mismatches cause "works on my machine" CI failures. jsdom 31 pulls in undici 7, which requires Node 22+. Always match CI's Node version to what your dependencies actually need, not just the latest LTS.
 
 ---
 
