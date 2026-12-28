@@ -14,7 +14,7 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 - [x] M0.4 `chore: deploy to Vercel` – live URL, SPA rewrite in `vercel.json`, preview deploys on PRs
 
 ## Milestone 1: Design system + retro shell (2-3 days)
-- [ ] M1.1 `feat(theme): tokens.css with cream-soda and mint-os themes + fonts`
+- [x] M1.1 `feat(theme): tokens.css with cream-soda and mint-os themes + fonts`
 - [ ] M1.2 `feat(desktop): Window component` (title bar, dots, close, border, shadow) + Storybook-style demo page `/dev/ui`
 - [ ] M1.3 `feat(desktop): Desktop with wallpaper and DesktopIcon grid`
 - [ ] M1.4 `feat(desktop): open/close windows via Zustand store + routes`

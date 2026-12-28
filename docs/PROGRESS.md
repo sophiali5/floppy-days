@@ -7,10 +7,10 @@
 - M0.2: Tailwind v4, ESLint, Prettier (LF), Vitest smoke test; design references added in design/ (images gitignored, described in design/INSPO.md)
 - M0.3: CI (GitHub Actions -- lint, typecheck, test on push/PR)
 - M0.4: Vercel deploy -- live at https://floppy-days.vercel.app/, preview deploys on PRs
+- M1.1: tokens.css with cream-soda and mint-os themes; Pixelify Sans + DM Sans fonts
 
 **Up next**
-- Wireframe sketches in design/sketches/ before M1
-- M1.1: tokens.css with cream-soda and mint-os themes + fonts
+- M1.2: Window component (title bar, dots, close, border, shadow) + dev UI page
 - Add four wireframe sketches to design/sketches/ before Milestone 1
 
 ---
