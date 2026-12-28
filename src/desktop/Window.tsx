@@ -79,11 +79,28 @@ function TitleBar({
         gap: '0.375rem',
       }}
     >
-      {/* Decorative dots -- no semantic meaning */}
-      <span aria-hidden="true" style={{ display: 'flex', gap: '0.375rem', flexShrink: 0 }}>
-        <Dot />
-        <Dot />
-        <Dot />
+      {/* Traffic-light dots -- red is the close button when onClose is provided */}
+      <span style={{ display: 'flex', gap: '0.375rem', flexShrink: 0 }}>
+        {onClose != null ? (
+          <button
+            onClick={onClose}
+            aria-label="Close window"
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: '50%',
+              background: '#e06c6c',
+              border: '1.5px solid var(--ink)',
+              cursor: 'pointer',
+              padding: 0,
+              flexShrink: 0,
+            }}
+          />
+        ) : (
+          <Dot color="#e06c6c" />
+        )}
+        <Dot color="#f0c060" />
+        <Dot color="#7cc87c" />
       </span>
 
       <span
@@ -102,47 +119,24 @@ function TitleBar({
         {title}
       </span>
 
-      {/* Close button or spacer -- keeps title visually centred either way */}
-      {onClose != null ? (
-        <button
-          onClick={onClose}
-          aria-label="Close window"
-          style={{
-            width: 20,
-            height: 20,
-            flexShrink: 0,
-            background: 'var(--surface)',
-            border: 'var(--border)',
-            borderRadius: '3px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            fontFamily: 'var(--font-pixel)',
-            fontSize: '14px',
-            lineHeight: 1,
-            color: 'var(--ink)',
-            padding: 0,
-          }}
-        >
-          ×
-        </button>
-      ) : (
-        <span aria-hidden="true" style={{ width: 20, flexShrink: 0 }} />
-      )}
+      {/* Spacer mirrors the dots to keep the title visually centred */}
+      <span aria-hidden="true" style={{ width: 44, flexShrink: 0 }} />
     </div>
   );
 }
 
-function Dot() {
+function Dot({ color }: { color: string }) {
   return (
     <span
+      aria-hidden="true"
       style={{
-        width: 10,
-        height: 10,
+        width: 12,
+        height: 12,
         borderRadius: '50%',
+        background: color,
         border: '1.5px solid var(--ink)',
         display: 'inline-block',
+        flexShrink: 0,
       }}
     />
   );
