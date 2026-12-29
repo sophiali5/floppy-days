@@ -14,10 +14,13 @@ interface WindowStore {
   open: OpenMap;
   openWindow: (id: WindowId) => void;
   closeWindow: (id: WindowId) => void;
+  /** Mobile-only: closes every window then opens the given one. */
+  focusWindow: (id: WindowId) => void;
 }
 
 export const useWindowStore = create<WindowStore>((set) => ({
   open: makeOpenMap({ today: true }), // Today opens on load per SPEC section 5
-  openWindow: (id) => set((s) => ({ open: { ...s.open, [id]: true } })),
+  openWindow:  (id) => set((s) => ({ open: { ...s.open, [id]: true } })),
   closeWindow: (id) => set((s) => ({ open: { ...s.open, [id]: false } })),
+  focusWindow: (id) => set(() => ({ open: makeOpenMap({ [id]: true }) })),
 }));
