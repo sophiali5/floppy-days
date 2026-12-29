@@ -18,7 +18,7 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 - [x] M1.2 `feat(desktop): Window component` (title bar, dots, close, border, shadow) + Storybook-style demo page `/dev/ui`
 - [x] M1.3 `feat(desktop): Desktop with wallpaper and DesktopIcon grid`
 - [x] M1.4 `feat(desktop): open/close windows via Zustand store + routes`
-- [ ] M1.5 `feat(desktop): mobile layout (full-screen windows under 768px)`
+- [x] M1.5 `feat(desktop): mobile layout (full-screen windows under 768px)`
 - ✅ Checkpoint: you can click icons, open empty windows, switch theme, and it looks like the inspo on desktop and phone.
 
 ## Milestone 2: Data layer (2 days)
