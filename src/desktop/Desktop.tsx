@@ -10,6 +10,7 @@ import {
   SettingsIcon,
   TrashIcon,
 } from './icons';
+import { Wallpaper } from './Wallpaper';
 
 interface DesktopProps {
   /** Open windows rendered on top of the wallpaper. */
@@ -23,28 +24,6 @@ interface DesktopProps {
   onOpenTrash?: () => void;
 }
 
-/*
- * Wallpaper: hard-stop CSS gradient that approximates the pixel landscape
- * from the wireframe (sky → pink cloud band → white cloud → lavender hills →
- * blue-grey mid → sage meadow). Will be replaced with actual pixel art later.
- */
-const WALLPAPER = `linear-gradient(
-  to bottom,
-  #bdd4ee 0%,
-  #bdd4ee 32%,
-  #f4e0ee 32%,
-  #f4e0ee 36%,
-  #d4eaf8 36%,
-  #d4eaf8 40%,
-  #e8f4fc 40%,
-  #e8f4fc 44%,
-  #c0b4dc 44%,
-  #c0b4dc 64%,
-  #b0c4d8 64%,
-  #b0c4d8 72%,
-  #b0ccaa 72%,
-  #b0ccaa 100%
-)`;
 
 export function Desktop({
   children,
@@ -61,7 +40,8 @@ export function Desktop({
       <Menubar />
 
       {/* Wallpaper surface */}
-      <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: WALLPAPER }}>
+      <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+        <Wallpaper />
 
         {/* Left icon column */}
         <div
@@ -72,6 +52,7 @@ export function Desktop({
             display: 'flex',
             flexDirection: 'column',
             gap: 8,
+            zIndex: 1,
           }}
         >
           <DesktopIcon
@@ -88,7 +69,7 @@ export function Desktop({
         </div>
 
         {/* Trash -- bottom right */}
-        <div style={{ position: 'absolute', bottom: 12, right: 12 }}>
+        <div style={{ position: 'absolute', bottom: 12, right: 12, zIndex: 1 }}>
           <DesktopIcon label="Trash" icon={<TrashIcon />} onClick={onOpenTrash} />
         </div>
 
