@@ -8,9 +8,10 @@
 - M0.3: CI (GitHub Actions -- lint, typecheck, test on push/PR)
 - M0.4: Vercel deploy -- live at https://floppy-days.vercel.app/, preview deploys on PRs
 - M1.1: tokens.css with cream-soda and mint-os themes; Pixelify Sans + DM Sans fonts
+- M1.2: Window component (traffic-light dots, close button, status bar) + /dev/ui demo page
 
 **Up next**
-- M1.2: Window component (title bar, dots, close, border, shadow) + dev UI page
+- M1.3: Desktop with wallpaper and DesktopIcon grid
 - Add four wireframe sketches to design/sketches/ before Milestone 1
 
 ---
