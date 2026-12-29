@@ -16,7 +16,7 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 ## Milestone 1: Design system + retro shell (2-3 days)
 - [x] M1.1 `feat(theme): tokens.css with cream-soda and mint-os themes + fonts`
 - [x] M1.2 `feat(desktop): Window component` (title bar, dots, close, border, shadow) + Storybook-style demo page `/dev/ui`
-- [ ] M1.3 `feat(desktop): Desktop with wallpaper and DesktopIcon grid`
+- [x] M1.3 `feat(desktop): Desktop with wallpaper and DesktopIcon grid`
 - [ ] M1.4 `feat(desktop): open/close windows via Zustand store + routes`
 - [ ] M1.5 `feat(desktop): mobile layout (full-screen windows under 768px)`
 - ✅ Checkpoint: you can click icons, open empty windows, switch theme, and it looks like the inspo on desktop and phone.

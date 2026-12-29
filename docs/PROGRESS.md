@@ -9,10 +9,10 @@
 - M0.4: Vercel deploy -- live at https://floppy-days.vercel.app/, preview deploys on PRs
 - M1.1: tokens.css with cream-soda and mint-os themes; Pixelify Sans + DM Sans fonts
 - M1.2: Window component (traffic-light dots, close button, status bar) + /dev/ui demo page
+- M1.3: Desktop layout -- Menubar (live clock), DesktopIcon grid, Wallpaper (Sophia's meadow-morning sketch PNG); lake-day and dusk-hills wallpapers also in public/wallpapers/ ready for future switching
 
 **Up next**
-- M1.3: Desktop with wallpaper and DesktopIcon grid
-- Add four wireframe sketches to design/sketches/ before Milestone 1
+- M1.4: Open/close windows via Zustand store + routes
 
 ---
 
@@ -34,10 +34,11 @@
 - **2026-12-28** -- .gitignore only affects untracked files. Files already tracked by Git must be removed from the index with `git rm --cached <path>` before .gitignore takes effect on them.
 - **2026-12-28** -- Node version mismatches cause "works on my machine" CI failures. jsdom 31 pulls in undici 7, which requires Node 22+. Always match CI's Node version to what your dependencies actually need, not just the latest LTS.
 - **2026-12-28** -- SPAs need a catch-all rewrite rule on the host so direct URL visits and refreshes don't 404. Vercel uses `vercel.json` rewrites for this; without it, any route other than `/` returns a 404 in production.
+- **2026-12-29** -- For wallpapers, your own artwork dropped into `public/wallpapers/` as a PNG beats any amount of coded SVG. The app stays decoupled: `Wallpaper.tsx` just renders an `<img>`, and swapping wallpapers later is a one-line string change in a Zustand store. Keep design assets in `design/sketches/` (committed, your work) and never in `design/inspo/` (gitignored, others' work).
 
 ---
 
 ## Open items
 
 - Confirm `git config user.email` matches the sophiali5 GitHub account email (some early commits show sophia5li as a contributor)
-- Complete four wireframe sketches in design/sketches/ before M1
+- Confirm `git config user.email` matches the sophiali5 GitHub account email (some early commits show sophia5li as a contributor)
