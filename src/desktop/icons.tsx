@@ -57,17 +57,18 @@ export function TodayIcon() {
 }
 
 export function FloppyIcon() {
-  /* Matches the sketch: purple body, dark hub area upper-center, yellow label stripe bottom. */
   return (
     <svg {...SVG_PROPS}>
       {/* Body */}
       <rect x="3" y="3" width="34" height="34" rx="3" fill="#c9b6ec" stroke="currentColor" strokeWidth="2" />
-      {/* Hub window — dark panel in upper-center */}
-      <rect x="10" y="6" width="20" height="17" rx="1" fill="#5a4f78" stroke="currentColor" strokeWidth="1.5" />
-      {/* Head access slot inside hub */}
-      <rect x="16" y="10" width="8" height="9" rx="1" fill="#2e2545" />
-      {/* Label stripe — amber band across the lower third */}
-      <rect x="4" y="26" width="32" height="10" rx="1" fill="#fbe3a1" stroke="currentColor" strokeWidth="1.5" />
+      {/* Write-protect notch */}
+      <rect x="27" y="3" width="7" height="7" fill="#8c7f7a" stroke="currentColor" strokeWidth="1.5" />
+      {/* Label area */}
+      <rect x="6" y="6" width="18" height="12" rx="1" fill="#fffdf6" stroke="currentColor" strokeWidth="1.5" />
+      {/* Shutter */}
+      <rect x="6" y="24" width="28" height="11" rx="1" fill="#8c7f7a" stroke="currentColor" strokeWidth="1.5" />
+      {/* Shutter slot */}
+      <rect x="14" y="26" width="12" height="7" rx="1" fill="#3b3030" />
     </svg>
   );
 }
