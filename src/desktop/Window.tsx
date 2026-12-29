@@ -89,7 +89,7 @@ function TitleBar({
               width: 12,
               height: 12,
               borderRadius: '50%',
-              background: '#e06c6c',
+              background: 'var(--accent-2)',
               border: '1.5px solid var(--ink)',
               cursor: 'pointer',
               padding: 0,
@@ -97,10 +97,10 @@ function TitleBar({
             }}
           />
         ) : (
-          <Dot color="#e06c6c" />
+          <Dot color="var(--accent-2)" />
         )}
-        <Dot color="#f0c060" />
-        <Dot color="#7cc87c" />
+        <Dot color="var(--accent-3)" />
+        <Dot color="var(--accent-4)" />
       </span>
 
       <span
