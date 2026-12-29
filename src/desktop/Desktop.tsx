@@ -60,7 +60,7 @@ export function Desktop() {
             <WindowPanel
               id={mobileActiveId}
               onClose={() => closeWindow(mobileActiveId)}
-              style={{ position: 'absolute', inset: 0, zIndex: 20, borderRadius: 0, boxShadow: 'none' }}
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 20, borderRadius: 0, boxShadow: 'none' }}
             />
           ) : (
             /* ── Mobile: home screen icon grid ── */
