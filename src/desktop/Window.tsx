@@ -94,8 +94,17 @@ function TitleBar({
               cursor: 'pointer',
               padding: 0,
               flexShrink: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: 'var(--font-pixel)',
+              fontSize: '8px',
+              lineHeight: 1,
+              color: 'var(--ink)',
             }}
-          />
+          >
+            ×
+          </button>
         ) : (
           <Dot color="var(--accent-2)" />
         )}
