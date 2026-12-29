@@ -10,9 +10,10 @@
 - M1.1: tokens.css with cream-soda and mint-os themes; Pixelify Sans + DM Sans fonts
 - M1.2: Window component (traffic-light dots, close button, status bar) + /dev/ui demo page
 - M1.3: Desktop layout -- Menubar (live clock), DesktopIcon grid, Wallpaper (Sophia's meadow-morning sketch PNG); lake-day and dusk-hills wallpapers also in public/wallpapers/ ready for future switching
+- M1.4: Zustand windowStore (open/close, Today starts open); 6 empty window stubs in src/features/; React Router replaces window.location.pathname hack; 17 tests passing
 
 **Up next**
-- M1.4: Open/close windows via Zustand store + routes
+- M1.5: Mobile layout (full-screen windows under 768px)
 
 ---
 
@@ -35,6 +36,7 @@
 - **2026-12-28** -- Node version mismatches cause "works on my machine" CI failures. jsdom 31 pulls in undici 7, which requires Node 22+. Always match CI's Node version to what your dependencies actually need, not just the latest LTS.
 - **2026-12-28** -- SPAs need a catch-all rewrite rule on the host so direct URL visits and refreshes don't 404. Vercel uses `vercel.json` rewrites for this; without it, any route other than `/` returns a 404 in production.
 - **2026-12-29** -- For wallpapers, your own artwork dropped into `public/wallpapers/` as a PNG beats any amount of coded SVG. The app stays decoupled: `Wallpaper.tsx` just renders an `<img>`, and swapping wallpapers later is a one-line string change in a Zustand store. Keep design assets in `design/sketches/` (committed, your work) and never in `design/inspo/` (gitignored, others' work).
+- **2026-12-29** -- Zustand state updates must return new objects (spread `{ ...s.open, [id]: true }`), not mutate the existing one. Mutations skip React's re-render detection. BrowserRouter lives in main.tsx so App.tsx stays a pure Routes tree and tests can wrap it in MemoryRouter without double-router issues.
 
 ---
 
