@@ -98,7 +98,7 @@ function TitleBar({
               alignItems: 'center',
               justifyContent: 'center',
               fontFamily: 'var(--font-pixel)',
-              fontSize: '8px',
+              fontSize: '10px',
               lineHeight: 1,
               color: 'var(--ink)',
             }}
