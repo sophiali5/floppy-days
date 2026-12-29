@@ -25,3 +25,12 @@ test('openWindow is idempotent', () => {
   useWindowStore.getState().openWindow('today');
   expect(useWindowStore.getState().open.today).toBe(true);
 });
+
+test('focusWindow closes all others and opens the given window', () => {
+  useWindowStore.getState().openWindow('journal');
+  useWindowStore.getState().focusWindow('settings');
+  const { open } = useWindowStore.getState();
+  expect(open.settings).toBe(true);
+  expect(open.today).toBe(false);
+  expect(open.journal).toBe(false);
+});
