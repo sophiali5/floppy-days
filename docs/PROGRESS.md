@@ -19,9 +19,10 @@
 - M2.1: Dexie schema v1 (6 tables) in src/data/db.ts, types in src/data/types.ts; fake-indexeddb loaded in test setup; 22 tests passing
 - Replace entry prompt (pulled forward from M4.4): reusable ConfirmDialog in src/desktop, wording in src/features/painter/ReplaceEntryDialog.tsx; preview on /dev/ui, not connected to saving yet; 27 tests passing
 - M2.2: journalRepo, trackerRepo, entryRepo in src/data/repo/ with unit tests; shared test helpers in src/test/data.ts
+- M2.3: local date helpers in src/lib/dates.ts, resolveLevel in src/lib/levels.ts; saveEntry now rejects impossible dates
 
 **Up next**
-- M2.3: local date helpers + resolveLevel + unit tests (also replace the shape-only date check in entryRepo)
+- M2.4: presets.ts
 
 ---
 
@@ -39,6 +40,7 @@
 - **Replacing an entry asks first only if it has a note**: OK replaces the whole entry, note included; X or Esc keeps the old one. Entries without a note are replaced without asking, because frequent warnings get clicked through unread
 - **nanoid for IDs, not crypto.randomUUID()**: randomUUID needs HTTPS or localhost, so it would fail when testing the dev server on a phone over Wi-Fi
 - **Repos never show UI**: saveEntry always replaces; the Painter checks getEntry for a note and asks first
+- **Tests run in New York time**: set in vite.config.ts; CI runs in UTC, where timezone and daylight saving bugs stay hidden
 
 ---
 
@@ -54,6 +56,7 @@
 - **2026-12-29** -- `display: inline-flex` sizes to content even with `position: absolute; inset: 0`. Must also pass `width: 100%; height: 100%` explicitly to force a full-screen fill. ESLint flags synchronous setState inside useEffect bodies; use the useState lazy initializer for the initial value instead.
 - **2027-01-01** -- A Dexie schema lists only the primary key and indexed fields, not every field. Changing indexes needs a new `version(n)`; adding an unindexed field does not. Test setup must load fake-indexeddb before Dexie because jsdom has no IndexedDB.
 - **2027-01-01** -- A database transaction makes several steps succeed or fail together. createTracker reads the last position and adds the new tracker in one transaction, so two quick adds can't get the same position.
+- **2027-01-01** -- Two classic date bugs: toISOString() gives the UTC date, which is already tomorrow in the evening in North America; and adding 24 hours is not the same as adding a day, because days are 23 or 25 hours long when the clocks change.
 
 ---
 

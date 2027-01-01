@@ -1,11 +1,9 @@
 import { db } from '../db';
+import { isISODate } from '../../lib/dates';
 import type { Entry, ISODate } from '../types';
 
 /** What the caller provides; the repo fills in the rest. */
 export type NewEntry = Omit<Entry, 'id' | 'updatedAt'>;
-
-// Shape only. Real calendar checks (e.g. Feb 30) come with the M2.3 helpers.
-const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/;
 
 function entryId(trackerId: string, date: ISODate): string {
   return `${trackerId}:${date}`;
@@ -17,8 +15,8 @@ function entryId(trackerId: string, date: ISODate): string {
  * the existing entry has a note (see ReplaceEntryDialog).
  */
 export async function saveEntry(input: NewEntry): Promise<Entry> {
-  if (!DATE_SHAPE.test(input.date)) {
-    throw new Error(`Invalid date, expected YYYY-MM-DD: ${input.date}`);
+  if (!isISODate(input.date)) {
+    throw new Error(`Not a real YYYY-MM-DD date: ${input.date}`);
   }
 
   // One transaction, so the tracker can't change between the check and the save.
