@@ -19,13 +19,11 @@ export function ReplaceEntryDialog({
       title="Replace.exe"
       heading="Psst! There’s a note here"
       icon={<FloppyIcon />}
-      cancelLabel="keep my old entry and note"
+      cancelLabel="keep the existing entry and note"
       onConfirm={onConfirm}
       onCancel={onCancel}
     >
-      You tucked a little note into this day! If you replace this entry, your
-      old colour and note will be gone for good. Press OK to replace it, or X to
-      keep it safe and cozy.
+      If you replace this entry, the existing colour and note will be lost.
     </ConfirmDialog>
   );
 }

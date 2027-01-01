@@ -9,11 +9,11 @@ function setup() {
   return { onConfirm, onCancel };
 }
 
-test('warns that the old colour and note will be lost', () => {
+test('warns that the existing colour and note will be lost', () => {
   setup();
   const dialog = screen.getByRole('dialog', { name: /there’s a note here/i });
   expect(dialog).toHaveAccessibleDescription(
-    /old colour and note will be gone for good/
+    /existing colour and note will be lost/
   );
 });
 
