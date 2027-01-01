@@ -25,7 +25,7 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 - [x] M2.1 `feat(data): Dexie schema + types from SPEC section 3`
 - [x] M2.2 `feat(data): repos for journal, tracker, entry` + unit tests
 - [x] M2.3 `feat(lib): local date helpers + resolveLevel` + unit tests (boundaries, Feb 29, DST)
-- [ ] M2.4 `feat(data): presets.ts`
+- [x] M2.4 `feat(data): presets.ts`
 - [ ] M2.5 `feat(data): sample-year seed generator` + determinism test
 - ✅ Checkpoint: tests pass; dev page can create a journal and dump data.
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Window } from '../desktop/Window';
 import { ReplaceEntryDialog } from '../features/painter/ReplaceEntryDialog';
+import { PresetPalettes } from './PresetPalettes';
 
 const VARIANTS: Array<{ label: string; accent: string }> = [
   { label: 'accent-1 (lilac)', accent: 'var(--accent-1)' },
@@ -177,6 +178,11 @@ export function DevUI() {
             Window with a status bar footer
           </div>
         </Window>
+      </Section>
+
+      {/* Preset palettes */}
+      <Section title="Preset palettes">
+        <PresetPalettes />
       </Section>
 
       {/* Replace entry prompt */}

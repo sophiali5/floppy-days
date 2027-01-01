@@ -20,9 +20,10 @@
 - Replace entry prompt (pulled forward from M4.4): reusable ConfirmDialog in src/desktop, wording in src/features/painter/ReplaceEntryDialog.tsx; preview on /dev/ui, not connected to saving yet; 27 tests passing
 - M2.2: journalRepo, trackerRepo, entryRepo in src/data/repo/ with unit tests; shared test helpers in src/test/data.ts
 - M2.3: local date helpers in src/lib/dates.ts, resolveLevel in src/lib/levels.ts; saveEntry now rejects impossible dates
+- M2.4: ten presets in src/data/presets.ts, palette preview on /dev/ui; tests check ranges and colour differences
 
 **Up next**
-- M2.4: presets.ts
+- M2.5: sample-year seed generator + determinism test
 
 ---
 
@@ -41,6 +42,9 @@
 - **nanoid for IDs, not crypto.randomUUID()**: randomUUID needs HTTPS or localhost, so it would fail when testing the dev server on a phone over Wi-Fi
 - **Repos never show UI**: saveEntry always replaces; the Painter checks getEntry for a note and asks first
 - **Tests run in New York time**: set in vite.config.ts; CI runs in UTC, where timezone and daylight saving bugs stay hidden
+- **Preset level IDs are permanent once released**: entries store them, so labels and colours can change but IDs can't
+- **"None" levels**: under 1 minute of exercise or under 15 minutes of study counts as none
+- **Preset palettes revised after seeing them on screen**: the palest levels looked like blank days, so no level may be close to the cream window colour (tested), and ramps shift hue as well as lightness. Study / Work 6+ hrs is `#D06A38` because the first choice, `#D9773A`, was too close to 4-6 hrs
 
 ---
 
