@@ -40,7 +40,7 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 - [ ] M4.1 `feat(journal): create journal for current year; disk window`
 - [ ] M4.2 `feat(trackers): preset library window; add tracker from preset`
 - [ ] M4.3 `feat(journal): tracker year grid (12x31) + legend; invalid dates disabled`
-- [ ] M4.4 `feat(journal): click cell → Painter → save entry → grid updates`
+- [ ] M4.4 `feat(journal): click cell → Painter → save entry → grid updates` (show ReplaceEntryDialog only when the existing entry has a note)
 - [ ] M4.5 `feat(journal): seeded marker texture on filled cells`
 - [ ] M4.6 `feat(trackers): custom tracker editor (levels, colours, ranges, validation)`
 - [ ] M4.7 `feat(trackers): archive to Trash + restore`

@@ -17,6 +17,7 @@
 
 **M2 in progress**
 - M2.1: Dexie schema v1 (6 tables) in src/data/db.ts, types in src/data/types.ts; fake-indexeddb loaded in test setup; 22 tests passing
+- Replace entry prompt (pulled forward from M4.4): reusable ConfirmDialog in src/desktop, wording in src/features/painter/ReplaceEntryDialog.tsx; preview on /dev/ui, not connected to saving yet; 27 tests passing
 
 **Up next**
 - M2.2: repos for journal, tracker, entry + unit tests
@@ -34,6 +35,7 @@
 - **Journal years are not unique**: the sample year must be able to sit alongside a real journal for the same year
 - **Sample data flag deferred to M2.5**: SPEC section 8 needs one but section 3 has no field for it; an unindexed optional field needs no migration
 - **Theme type is a closed union**: SPEC's `'cream-soda' | 'mint-os' | string` collapses to `string`, so typos would compile
+- **Replacing an entry asks first only if it has a note**: OK replaces the whole entry, note included; X or Esc keeps the old one. Entries without a note are replaced without asking, because frequent warnings get clicked through unread
 
 ---
 
