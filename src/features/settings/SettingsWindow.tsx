@@ -13,7 +13,15 @@ export function SettingsWindow({ onClose, style }: Props) {
       onClose={onClose}
       style={{ width: 300, ...style }}
     >
-      <div style={{ padding: 24, minHeight: 200, fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--muted)' }}>
+      <div
+        style={{
+          padding: 24,
+          minHeight: 200,
+          fontFamily: 'var(--font-body)',
+          fontSize: 13,
+          color: 'var(--muted)',
+        }}
+      >
         Settings — coming in M6
       </div>
     </Window>

@@ -13,7 +13,15 @@ export function LibraryWindow({ onClose, style }: Props) {
       onClose={onClose}
       style={{ width: 360, ...style }}
     >
-      <div style={{ padding: 24, minHeight: 220, fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--muted)' }}>
+      <div
+        style={{
+          padding: 24,
+          minHeight: 220,
+          fontFamily: 'var(--font-body)',
+          fontSize: 13,
+          color: 'var(--muted)',
+        }}
+      >
         Preset library — coming in M4
       </div>
     </Window>

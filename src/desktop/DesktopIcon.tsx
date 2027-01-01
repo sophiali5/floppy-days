@@ -8,7 +8,12 @@ interface DesktopIconProps {
   onClick?: () => void;
 }
 
-export function DesktopIcon({ label, icon, variant = 'default', onClick }: DesktopIconProps) {
+export function DesktopIcon({
+  label,
+  icon,
+  variant = 'default',
+  onClick,
+}: DesktopIconProps) {
   const [active, setActive] = useState(false);
 
   return (
@@ -39,11 +44,12 @@ export function DesktopIcon({ label, icon, variant = 'default', onClick }: Deskt
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          border: variant === 'dashed'
-            ? '2px dashed var(--ink)'
-            : active
-              ? '2px solid var(--ink)'
-              : '2px solid transparent',
+          border:
+            variant === 'dashed'
+              ? '2px dashed var(--ink)'
+              : active
+                ? '2px solid var(--ink)'
+                : '2px solid transparent',
           borderRadius: 'var(--radius)',
           background: active ? 'rgba(255,255,255,0.35)' : 'transparent',
           padding: '5px',

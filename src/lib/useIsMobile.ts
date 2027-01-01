@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
  *  Updates live on resize via matchMedia so the layout switches without a reload. */
 export function useIsMobile(breakpoint = 768): boolean {
   const query = `(max-width: ${breakpoint - 1}px)`;
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  const [matches, setMatches] = useState(
+    () => window.matchMedia(query).matches
+  );
 
   useEffect(() => {
     const mq = window.matchMedia(query);

@@ -13,24 +13,40 @@ test('renders children inside the window body', () => {
 });
 
 test('shows close button when onClose is provided', () => {
-  render(<Window title="Test" onClose={() => {}}>content</Window>);
-  expect(screen.getByRole('button', { name: 'Close window' })).toBeInTheDocument();
+  render(
+    <Window title="Test" onClose={() => {}}>
+      content
+    </Window>
+  );
+  expect(
+    screen.getByRole('button', { name: 'Close window' })
+  ).toBeInTheDocument();
 });
 
 test('hides close button when onClose is not provided', () => {
   render(<Window title="Test">content</Window>);
-  expect(screen.queryByRole('button', { name: 'Close window' })).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole('button', { name: 'Close window' })
+  ).not.toBeInTheDocument();
 });
 
 test('calls onClose when close button is clicked', async () => {
   const onClose = vi.fn();
-  render(<Window title="Test" onClose={onClose}>content</Window>);
+  render(
+    <Window title="Test" onClose={onClose}>
+      content
+    </Window>
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Close window' }));
   expect(onClose).toHaveBeenCalledOnce();
 });
 
 test('renders status bar when provided', () => {
-  render(<Window title="Test" statusBar="3 of 5 coloured">content</Window>);
+  render(
+    <Window title="Test" statusBar="3 of 5 coloured">
+      content
+    </Window>
+  );
   expect(screen.getByText('3 of 5 coloured')).toBeInTheDocument();
 });
 

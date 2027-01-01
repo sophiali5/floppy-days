@@ -11,14 +11,18 @@ test('renders the icon label', () => {
 
 test('calls onClick when clicked', async () => {
   const onClick = vi.fn();
-  render(<DesktopIcon label="Today.exe" icon={<DummyIcon />} onClick={onClick} />);
+  render(
+    <DesktopIcon label="Today.exe" icon={<DummyIcon />} onClick={onClick} />
+  );
   await userEvent.click(screen.getByRole('button', { name: 'Today.exe' }));
   expect(onClick).toHaveBeenCalledOnce();
 });
 
 test('is keyboard activatable with Enter', async () => {
   const onClick = vi.fn();
-  render(<DesktopIcon label="Today.exe" icon={<DummyIcon />} onClick={onClick} />);
+  render(
+    <DesktopIcon label="Today.exe" icon={<DummyIcon />} onClick={onClick} />
+  );
   screen.getByRole('button', { name: 'Today.exe' }).focus();
   await userEvent.keyboard('{Enter}');
   expect(onClick).toHaveBeenCalledOnce();

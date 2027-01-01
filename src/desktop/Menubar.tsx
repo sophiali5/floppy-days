@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 function formatClock(date: Date): string {
   const day = DAYS[date.getDay()];
@@ -95,12 +108,53 @@ export function Menubar() {
 
 function LogoIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="14" height="14" rx="2" fill="#c9b6ec" stroke="#3b3030" strokeWidth="1.5" />
-      <rect x="10" y="1" width="4" height="6" fill="#8c7f7a" stroke="#3b3030" strokeWidth="1" />
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="1"
+        y="1"
+        width="14"
+        height="14"
+        rx="2"
+        fill="#c9b6ec"
+        stroke="#3b3030"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="10"
+        y="1"
+        width="4"
+        height="6"
+        fill="#8c7f7a"
+        stroke="#3b3030"
+        strokeWidth="1"
+      />
       <rect x="11" y="2" width="2" height="4" fill="#3b3030" />
-      <rect x="2" y="3" width="7" height="5" rx="0.5" fill="#fffdf6" stroke="#3b3030" strokeWidth="1" />
-      <rect x="2" y="10" width="12" height="4" rx="0.5" fill="#8c7f7a" stroke="#3b3030" strokeWidth="1" />
+      <rect
+        x="2"
+        y="3"
+        width="7"
+        height="5"
+        rx="0.5"
+        fill="#fffdf6"
+        stroke="#3b3030"
+        strokeWidth="1"
+      />
+      <rect
+        x="2"
+        y="10"
+        width="12"
+        height="4"
+        rx="0.5"
+        fill="#8c7f7a"
+        stroke="#3b3030"
+        strokeWidth="1"
+      />
       <rect x="5" y="11" width="6" height="2" fill="#3b3030" />
     </svg>
   );

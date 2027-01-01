@@ -37,11 +37,27 @@ export function DevUI() {
       }}
     >
       {/* Header */}
-      <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'baseline', gap: '1rem' }}>
-        <h1 style={{ fontFamily: 'var(--font-pixel)', fontSize: '20px', color: 'var(--ink)', margin: 0 }}>
+      <div
+        style={{
+          marginBottom: '2rem',
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: '1rem',
+        }}
+      >
+        <h1
+          style={{
+            fontFamily: 'var(--font-pixel)',
+            fontSize: '20px',
+            color: 'var(--ink)',
+            margin: 0,
+          }}
+        >
           /dev/ui
         </h1>
-        <span style={{ color: 'var(--muted)', fontSize: '13px' }}>Window component</span>
+        <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
+          Window component
+        </span>
         <button
           onClick={toggleTheme}
           style={{
@@ -63,10 +79,28 @@ export function DevUI() {
 
       {/* Accent colour variants */}
       <Section title="Accent colours">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'flex-start' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '1.5rem',
+            alignItems: 'flex-start',
+          }}
+        >
           {VARIANTS.map(({ label, accent }) => (
-            <Window key={label} title={label} accentColor={accent} style={{ width: 200 }}>
-              <div style={{ padding: '1rem', fontSize: '13px', color: 'var(--muted)' }}>
+            <Window
+              key={label}
+              title={label}
+              accentColor={accent}
+              style={{ width: 200 }}
+            >
+              <div
+                style={{
+                  padding: '1rem',
+                  fontSize: '13px',
+                  color: 'var(--muted)',
+                }}
+              >
                 Window body
               </div>
             </Window>
@@ -76,7 +110,14 @@ export function DevUI() {
 
       {/* Close button */}
       <Section title="Close button">
-        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: '1.5rem',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+          }}
+        >
           {closedIds.has('closeable') ? (
             <button onClick={() => reopen('closeable')} style={reopenStyle}>
               Reopen
@@ -87,14 +128,26 @@ export function DevUI() {
               onClose={() => setClosedIds((s) => new Set(s).add('closeable'))}
               style={{ width: 220 }}
             >
-              <div style={{ padding: '1rem', fontSize: '13px', color: 'var(--muted)' }}>
+              <div
+                style={{
+                  padding: '1rem',
+                  fontSize: '13px',
+                  color: 'var(--muted)',
+                }}
+              >
                 Click × to close
               </div>
             </Window>
           )}
 
           <Window title="No close button" style={{ width: 220 }}>
-            <div style={{ padding: '1rem', fontSize: '13px', color: 'var(--muted)' }}>
+            <div
+              style={{
+                padding: '1rem',
+                fontSize: '13px',
+                color: 'var(--muted)',
+              }}
+            >
               No onClose prop
             </div>
           </Window>
@@ -109,7 +162,9 @@ export function DevUI() {
           onClose={() => {}}
           style={{ width: 320 }}
         >
-          <div style={{ padding: '1rem', fontSize: '13px', color: 'var(--muted)' }}>
+          <div
+            style={{ padding: '1rem', fontSize: '13px', color: 'var(--muted)' }}
+          >
             Window with a status bar footer
           </div>
         </Window>
@@ -118,7 +173,13 @@ export function DevUI() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section style={{ marginBottom: '2.5rem' }}>
       <h2
