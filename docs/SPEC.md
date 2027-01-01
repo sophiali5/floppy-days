@@ -139,20 +139,22 @@ Dexie indexes: `entries: id, trackerId, date, [trackerId+date]`, `trackers: id, 
 
 ## 4. Presets (starting set)
 
-| Tracker | Kind | Levels (low to high) | Notes |
-|---|---|---|---|
-| Sleep | scale (hours) | <3, 3-5, 5-7, 7-9, 9+ | maroon `#B5485D` → magenta `#D46A9F` → purple `#9B7FD1` → blue `#6C9BD2` → navy `#34507A` |
-| Water | scale (glasses) | 0-2, 3-4, 5-6, 7-8, 9+ | pale to deep aqua |
-| Mood | category | energetic, happy, calm, normal, stressed, anxious, lonely, sad, angry | pastel rainbow, labels always visible |
-| Exercise | scale (minutes) | 0, 1-20, 20-45, 45+ | |
-| Screen time | scale (hours) | <2, 2-4, 4-6, 6+ | lower is "better"; palette goes light → heavy, not green → red |
-| Study / Work | scale (hours) | 0, <2, 2-4, 4-6, 6+ | |
-| Budget | category | under, on budget, over, no-spend day | |
-| Chores | scale | none, some, all | |
-| Meds | check | taken, missed | blank = not logged |
-| Steps | scale | <3k, 3-6k, 6-10k, 10k+ | |
+| Tracker | Kind | Levels (low to high) | Colours (same order) | Notes |
+|---|---|---|---|---|
+| Sleep | scale (hours) | <3, 3-5, 5-7, 7-9, 9+ | `#C6697A` `#DA8BB8` `#AB93DA` `#86AEDD` `#4F6E9E` | rose → pink → purple → blue → navy |
+| Water | scale (glasses) | 0-2, 3-4, 5-6, 7-8, 9+ | `#C9E9EF` `#9FD8E3` `#6FBFD0` `#469FB6` `#2E7A95` | pale aqua → deep teal-blue |
+| Mood | category | energetic, happy, calm, normal, stressed, anxious, lonely, sad, angry | `#F7B77E` `#FBE08A` `#AEDDC0` `#DCCDB6` `#CB7F63` `#CDB4EA` `#9AA5E0` `#7C9FBF` `#C9748A` | pastel rainbow, labels always visible |
+| Exercise | scale (minutes) | 0, 1-30, 30-60, 60+ | `#DCE7B8` `#B6DC9E` `#84C58A` `#4E9E7E` | yellow-green → deep green |
+| Screen time | scale (hours) | <2, 2-4, 4-6, 6+ | `#E2D2EE` `#C6A7DE` `#A07CC4` `#6F5196` | lower is "better"; palette goes light → heavy, not green → red |
+| Study / Work | scale (hours) | 0, <2, 2-4, 4-6, 6+ | `#F3DC86` `#F2C75A` `#EDA945` `#E38A3C` `#D06A38` | butter → burnt orange; under 15 minutes counts as 0 |
+| Budget | category | under, on budget, over, no-spend day | `#A9D3EC` `#F6D97E` `#F3B48F` `#A8DCC3` |  |
+| Chores | scale | none, some, all | `#F5CEDF` `#F0B3CE` `#E085B2` | pale to deep pink |
+| Meds | check | taken, missed | `#5FB3A8` `#CFC3B6` | blank = not logged |
+| Steps | scale | <3k, 3-6k, 6-10k, 10k+ | `#D4E2F8` `#A9C4EE` `#7EA2E0` `#5A7CC8` | pale to deep blue |
 
 All preset palettes must pass a quick check: adjacent levels are distinguishable, and every level has a text label (never colour-only meaning).
+
+**Design rule:** No level may be close to the cream window colour; ramps shift hue as well as lightness.
 
 ## 5. Screens
 
