@@ -13,7 +13,15 @@ export function MosaicWindow({ onClose, style }: Props) {
       onClose={onClose}
       style={{ width: 480, ...style }}
     >
-      <div style={{ padding: 24, minHeight: 260, fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--muted)' }}>
+      <div
+        style={{
+          padding: 24,
+          minHeight: 260,
+          fontFamily: 'var(--font-body)',
+          fontSize: 13,
+          color: 'var(--muted)',
+        }}
+      >
         Mosaic window — coming in M6
       </div>
     </Window>

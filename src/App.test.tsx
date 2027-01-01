@@ -13,7 +13,9 @@ function renderApp(path = '/') {
 
 test('renders the desktop with menubar and icons', () => {
   renderApp();
-  expect(screen.getByRole('menubar', { name: 'Application menu' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('menubar', { name: 'Application menu' })
+  ).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Today.exe' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Trash' })).toBeInTheDocument();
 });

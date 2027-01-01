@@ -13,7 +13,15 @@ export function TodayWindow({ onClose, style }: Props) {
       onClose={onClose}
       style={{ width: 320, ...style }}
     >
-      <div style={{ padding: 24, minHeight: 200, fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--muted)' }}>
+      <div
+        style={{
+          padding: 24,
+          minHeight: 200,
+          fontFamily: 'var(--font-body)',
+          fontSize: 13,
+          color: 'var(--muted)',
+        }}
+      >
         Today window — coming in M5
       </div>
     </Window>

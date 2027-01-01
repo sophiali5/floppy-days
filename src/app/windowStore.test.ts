@@ -1,6 +1,13 @@
 import { useWindowStore } from './windowStore';
 
-const INITIAL = { today: true, journal: false, mosaic: false, library: false, settings: false, trash: false };
+const INITIAL = {
+  today: true,
+  journal: false,
+  mosaic: false,
+  library: false,
+  settings: false,
+  trash: false,
+};
 
 beforeEach(() => {
   useWindowStore.setState({ open: { ...INITIAL } });
