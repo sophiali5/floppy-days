@@ -81,8 +81,8 @@ test('rejects invalid entries without touching the saved one', async () => {
     saveEntry({ trackerId: 'missing', date, levelId: 'low' })
   ).rejects.toThrow('Tracker not found');
   await expect(
-    saveEntry({ trackerId, date: '2026-1-1', levelId: 'low' })
-  ).rejects.toThrow('Invalid date');
+    saveEntry({ trackerId, date: '2026-02-30', levelId: 'low' })
+  ).rejects.toThrow('Not a real YYYY-MM-DD date');
 
   expect(await db.entries.toArray()).toEqual([saved]);
 });
