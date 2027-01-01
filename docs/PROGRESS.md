@@ -15,8 +15,11 @@
 
 **M1 complete** ✅ You can click icons, open empty windows, and the layout works on desktop and mobile.
 
+**M2 in progress**
+- M2.1: Dexie schema v1 (6 tables) in src/data/db.ts, types in src/data/types.ts; fake-indexeddb loaded in test setup; 22 tests passing
+
 **Up next**
-- M2.1: Dexie schema + types
+- M2.2: repos for journal, tracker, entry + unit tests
 
 ---
 
@@ -28,6 +31,9 @@
 - **Daily reminders**: live in a "Today" window on the retro desktop
 - **TypeScript pinned to ^5**: typescript-eslint@8 peer dep blocks TS v6+; stay on ^5 until constraint lifts
 - **Inspo images gitignored**: other people's work, used for style direction only
+- **Journal years are not unique**: the sample year must be able to sit alongside a real journal for the same year
+- **Sample data flag deferred to M2.5**: SPEC section 8 needs one but section 3 has no field for it; an unindexed optional field needs no migration
+- **Theme type is a closed union**: SPEC's `'cream-soda' | 'mint-os' | string` collapses to `string`, so typos would compile
 
 ---
 
@@ -41,10 +47,10 @@
 - **2026-12-29** -- For wallpapers, your own artwork dropped into `public/wallpapers/` as a PNG beats any amount of coded SVG. The app stays decoupled: `Wallpaper.tsx` just renders an `<img>`, and swapping wallpapers later is a one-line string change in a Zustand store. Keep design assets in `design/sketches/` (committed, your work) and never in `design/inspo/` (gitignored, others' work).
 - **2026-12-29** -- Zustand state updates must return new objects (spread `{ ...s.open, [id]: true }`), not mutate the existing one. Mutations skip React's re-render detection. BrowserRouter lives in main.tsx so App.tsx stays a pure Routes tree and tests can wrap it in MemoryRouter without double-router issues.
 - **2026-12-29** -- `display: inline-flex` sizes to content even with `position: absolute; inset: 0`. Must also pass `width: 100%; height: 100%` explicitly to force a full-screen fill. ESLint flags synchronous setState inside useEffect bodies; use the useState lazy initializer for the initial value instead.
+- **2027-01-01** -- A Dexie schema lists only the primary key and indexed fields, not every field. Changing indexes needs a new `version(n)`; adding an unindexed field does not. Test setup must load fake-indexeddb before Dexie because jsdom has no IndexedDB.
 
 ---
 
 ## Open items
 
-- Confirm `git config user.email` matches the sophiali5 GitHub account email (some early commits show sophia5li as a contributor)
-- Confirm `git config user.email` matches the sophiali5 GitHub account email (some early commits show sophia5li as a contributor)
+None right now.
