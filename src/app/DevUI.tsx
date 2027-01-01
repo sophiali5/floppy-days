@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Window } from '../desktop/Window';
+import { ReplaceEntryDialog } from '../features/painter/ReplaceEntryDialog';
 
 const VARIANTS: Array<{ label: string; accent: string }> = [
   { label: 'accent-1 (lilac)', accent: 'var(--accent-1)' },
@@ -12,6 +13,14 @@ const VARIANTS: Array<{ label: string; accent: string }> = [
 export function DevUI() {
   const [theme, setTheme] = useState<'cream-soda' | 'mint-os'>('cream-soda');
   const [closedIds, setClosedIds] = useState<Set<string>>(new Set());
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogResult, setDialogResult] = useState('');
+
+  function closeDialog(result: string) {
+    setDialogOpen(false);
+    setDialogResult(result);
+  }
 
   function toggleTheme() {
     const next = theme === 'cream-soda' ? 'mint-os' : 'cream-soda';
@@ -168,6 +177,22 @@ export function DevUI() {
             Window with a status bar footer
           </div>
         </Window>
+      </Section>
+
+      {/* Replace entry prompt */}
+      <Section title="Replace entry prompt">
+        <button onClick={() => setDialogOpen(true)} style={reopenStyle}>
+          Save over a note
+        </button>
+        <p role="status" style={{ marginTop: '1rem', color: 'var(--ink)' }}>
+          {dialogResult}
+        </p>
+        {dialogOpen && (
+          <ReplaceEntryDialog
+            onConfirm={() => closeDialog('OK: entry would be replaced')}
+            onCancel={() => closeDialog('X: old entry and note kept')}
+          />
+        )}
       </Section>
     </div>
   );
