@@ -6,11 +6,13 @@ export interface NewJournal {
   year: number;
   /** Defaults to "My 2027" for the year 2027. */
   name?: string;
+  isSample?: boolean;
 }
 
 export async function createJournal({
   year,
   name,
+  isSample,
 }: NewJournal): Promise<Journal> {
   // Dates are stored as YYYY-MM-DD, so the year must have four digits.
   if (!Number.isInteger(year) || year < 1000 || year > 9999) {
@@ -21,6 +23,8 @@ export async function createJournal({
     id: nanoid(),
     year,
     name: name?.trim() || `My ${year}`,
+    // Left off real journals entirely, rather than stored as undefined.
+    ...(isSample && { isSample }),
     createdAt: Date.now(),
   };
   await db.journals.add(journal);

@@ -6,6 +6,8 @@ export interface Journal {
   id: string;
   year: number;
   name: string;
+  /** True only for demo data, so "Clear sample data" can find it. */
+  isSample?: boolean;
   createdAt: number;
 }
 
