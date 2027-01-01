@@ -15,15 +15,16 @@
 
 **M1 complete** ✅ You can click icons, open empty windows, and the layout works on desktop and mobile.
 
-**M2 in progress**
+**M2 complete** ✅ Data layer done; /dev/ui can load or clear the sample year and show what is saved.
 - M2.1: Dexie schema v1 (6 tables) in src/data/db.ts, types in src/data/types.ts; fake-indexeddb loaded in test setup; 22 tests passing
 - Replace entry prompt (pulled forward from M4.4): reusable ConfirmDialog in src/desktop, wording in src/features/painter/ReplaceEntryDialog.tsx; preview on /dev/ui, not connected to saving yet; 27 tests passing
 - M2.2: journalRepo, trackerRepo, entryRepo in src/data/repo/ with unit tests; shared test helpers in src/test/data.ts
 - M2.3: local date helpers in src/lib/dates.ts, resolveLevel in src/lib/levels.ts; saveEntry now rejects impossible dates
 - M2.4: ten presets in src/data/presets.ts, palette preview on /dev/ui; tests check ranges and colour differences
+- M2.5: seeded random in src/lib/random.ts, sample year in src/data/seed.ts, load/clear in src/data/repo/sampleRepo.ts
 
 **Up next**
-- M2.5: sample-year seed generator + determinism test
+- M3.1: painter canvas with pointer-event strokes
 
 ---
 
@@ -36,7 +37,8 @@
 - **TypeScript pinned to ^5**: typescript-eslint@8 peer dep blocks TS v6+; stay on ^5 until constraint lifts
 - **Inspo images gitignored**: other people's work, used for style direction only
 - **Journal years are not unique**: the sample year must be able to sit alongside a real journal for the same year
-- **Sample data flag deferred to M2.5**: SPEC section 8 needs one but section 3 has no field for it; an unindexed optional field needs no migration
+- **Sample data flag**: optional `isSample` on Journal; its trackers and entries are found through the journal, so they need no flag of their own. Unindexed, so no migration
+- **The sample is the last full year**: a sample of the current year would be mostly future days early in the year
 - **Theme type is a closed union**: SPEC's `'cream-soda' | 'mint-os' | string` collapses to `string`, so typos would compile
 - **Replacing an entry asks first only if it has a note**: OK replaces the whole entry, note included; X or Esc keeps the old one. Entries without a note are replaced without asking, because frequent warnings get clicked through unread
 - **nanoid for IDs, not crypto.randomUUID()**: randomUUID needs HTTPS or localhost, so it would fail when testing the dev server on a phone over Wi-Fi

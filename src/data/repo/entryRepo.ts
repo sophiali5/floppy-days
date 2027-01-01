@@ -5,7 +5,8 @@ import type { Entry, ISODate } from '../types';
 /** What the caller provides; the repo fills in the rest. */
 export type NewEntry = Omit<Entry, 'id' | 'updatedAt'>;
 
-function entryId(trackerId: string, date: ISODate): string {
+/** One ID per tracker per day, so saving a day again replaces it. */
+export function entryId(trackerId: string, date: ISODate): string {
   return `${trackerId}:${date}`;
 }
 

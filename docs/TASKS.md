@@ -26,8 +26,8 @@ Commits: Conventional Commits, e.g. `feat(painter): add coverage detection`
 - [x] M2.2 `feat(data): repos for journal, tracker, entry` + unit tests
 - [x] M2.3 `feat(lib): local date helpers + resolveLevel` + unit tests (boundaries, Feb 29, DST)
 - [x] M2.4 `feat(data): presets.ts`
-- [ ] M2.5 `feat(data): sample-year seed generator` + determinism test
-- ✅ Checkpoint: tests pass; dev page can create a journal and dump data.
+- [x] M2.5 `feat(data): sample-year seed generator` + determinism test
+- ✅ Checkpoint: tests pass; dev page can load the sample year and show the saved data.
 
 ## Milestone 3: Painter spike (2-3 days) ⭐ signature feature
 - [ ] M3.1 `feat(painter): canvas with pointer-event strokes` (mouse, trackpad, touch)

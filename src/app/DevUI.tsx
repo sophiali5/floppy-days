@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Window } from '../desktop/Window';
 import { ReplaceEntryDialog } from '../features/painter/ReplaceEntryDialog';
+import { DataPreview } from './DataPreview';
 import { PresetPalettes } from './PresetPalettes';
 
 const VARIANTS: Array<{ label: string; accent: string }> = [
@@ -183,6 +184,11 @@ export function DevUI() {
       {/* Preset palettes */}
       <Section title="Preset palettes">
         <PresetPalettes />
+      </Section>
+
+      {/* Saved data */}
+      <Section title="Saved data">
+        <DataPreview />
       </Section>
 
       {/* Replace entry prompt */}

@@ -60,6 +60,7 @@ interface Journal {
   id: string;            // nanoid
   year: number;          // 2026
   name: string;          // "My 2026"
+  isSample?: boolean;    // true only for demo data (section 8)
   createdAt: number;
 }
 
@@ -212,7 +213,7 @@ All preset palettes must pass a quick check: adjacent levels are distinguishable
 
 ## 8. Demo mode
 
-"Load sample year" (also offered on first visit) generates a realistic year for 6 trackers with plausible patterns (worse sleep in exam months, more exercise in summer) and some blank days. Sample data is flagged so "Clear sample data" removes only it.
+"Load sample year" (also offered on first visit) generates a realistic year for 6 trackers with plausible patterns (worse sleep in exam months, more exercise in summer) and some blank days. Sample data is flagged (`isSample` on its journal) so "Clear sample data" removes only it. The sample covers the last full year, because the current one would be partly in the future.
 
 ## 9. Name and metaphor
 
